@@ -1,0 +1,217 @@
+<section class="
+  rounded-2xl
+  border
+  border-slate-200
+  dark:border-slate-800
+  overflow-hidden
+">
+  <header class="
+    p-6
+    border-b
+    border-slate-200
+    dark:border-slate-800
+  ">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold">Conversor de Moedas</h2>
+        <p class="mt-1 text-sm text-slate-500">
+          Consulte a cotacao atual e converta entre moedas.
+        </p>
+      </div>
+
+      <label class="inline-flex items-center gap-3 text-sm font-medium">
+        <span>Fix Real/USD</span>
+        <span class="relative inline-flex items-center">
+          <input id="toggle-fix-moeda" type="checkbox" class="peer sr-only">
+          <span class="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-primary"></span>
+          <span class="absolute left-1 h-4 w-4 rounded-full bg-white transition peer-checked:translate-x-5"></span>
+        </span>
+      </label>
+    </div>
+  </header>
+
+  <form id="form-conversor-moedas" class="p-6 space-y-5">
+    <label class="block">
+      <span class="text-sm font-medium">Valor</span>
+      <input
+        id="valor-moeda"
+        type="number"
+        min="0"
+        step="0.01"
+        value=""
+        placeholder="0,00"
+        class="
+          mt-2
+          w-full
+          rounded-xl
+          border
+          border-slate-300
+          dark:border-slate-700
+          bg-transparent
+          px-4
+          py-3
+          outline-none
+          focus:ring-2
+          focus:ring-primary
+        "
+      >
+    </label>
+
+    <fieldset class="
+      grid
+      gap-4
+      md:grid-cols-[1fr_auto_1fr]
+      items-end
+    ">
+      <label>
+        <span class="text-sm font-medium">De</span>
+        <input
+          id="moeda1"
+          type="search"
+          placeholder="Digite nome ou sigla da moeda"
+          list="lista-moedas1"
+          autocomplete="off"
+          class="
+            mt-2
+            w-full
+            rounded-xl
+            border
+            border-slate-300
+            dark:border-slate-700
+            bg-transparent
+            px-4
+            py-3
+            text-sm
+          "
+        >
+        <datalist id="lista-moedas1"></datalist>
+      </label>
+
+      <button
+        id="inverter-moedas"
+        type="button"
+        aria-label="Inverter moedas"
+        class="
+          h-12
+          w-12
+          rounded-xl
+          bg-slate-100
+          dark:bg-slate-800
+          hover:scale-105
+          transition
+        "
+      >
+        &harr;
+      </button>
+
+      <label>
+        <span class="text-sm font-medium">Para</span>
+        <input
+          id="moeda2"
+          type="search"
+          placeholder="Digite nome ou sigla da moeda"
+          list="lista-moedas2"
+          autocomplete="off"
+          class="
+            mt-2
+            w-full
+            rounded-xl
+            border
+            border-slate-300
+            dark:border-slate-700
+            bg-transparent
+            px-4
+            py-3
+            text-sm
+          "
+        >
+        <datalist id="lista-moedas2"></datalist>
+      </label>
+    </fieldset>
+
+    <button
+      type="submit"
+      class="
+        w-full
+        rounded-xl
+        bg-primary
+        py-3
+        font-semibold
+        text-white
+        transition
+        hover:brightness-110
+      "
+    >
+      Converter
+    </button>
+  </form>
+
+  <footer class="
+    border-t
+    border-slate-200
+    dark:border-slate-800
+    bg-slate-50
+    dark:bg-slate-800/50
+    px-6
+    py-4
+  ">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <small class="block text-slate-500">Resultado</small>
+        <strong id="resultado-conversao" class="text-3xl font-bold"></strong>
+        <p id="cotacao-info" class="h-au mt-2 text-sm text-slate-500"></p>
+      </div>
+
+      <div class="relative group">
+        <button
+          type="button"
+          aria-label="Detalhes da cotacao"
+          class="
+            flex
+            h-10
+            w-10
+            items-center
+            justify-center
+            rounded-full
+            border
+            border-slate-300
+            dark:border-slate-700
+            text-sm
+            font-bold
+            text-slate-600
+            dark:text-slate-200
+            transition
+            hover:bg-slate-100
+            dark:hover:bg-slate-800
+          "
+        >
+          i
+        </button>
+
+        <div
+          id="tooltip-cotacao"
+          class="
+            pointer-events-none
+            absolute
+            right-0
+            top-12
+            hidden
+            w-72
+            rounded-xl
+            border
+            border-slate-200
+            dark:border-slate-700
+            bg-white
+            dark:bg-slate-900
+            p-4
+            text-xs
+            text-slate-600
+            dark:text-slate-300
+            shadow-lg
+            group-hover:block
+          "
+        ></div>
+      </div>
+    </div>
+  </footer>
+</section>

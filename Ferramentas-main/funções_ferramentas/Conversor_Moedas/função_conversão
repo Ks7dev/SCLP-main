@@ -1,0 +1,18 @@
+async function executarConversaoMoeda({ valor, moedaOrigem, moedaDestino }) {
+  if (!valor || valor <= 0) {
+    throw new Error("Informe um valor maior que zero para converter.");
+  }
+
+  const cotacao = await window.buscarCotacaoMoeda(moedaOrigem, moedaDestino);
+  const valorConvertido = valor * cotacao.taxa;
+
+  return {
+    valor,
+    moedaOrigem,
+    moedaDestino,
+    valorConvertido,
+    cotacao
+  };
+}
+
+window.executarConversaoMoeda = executarConversaoMoeda;

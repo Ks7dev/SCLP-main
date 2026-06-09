@@ -1,0 +1,17 @@
+async function inverterMoedasSelecionadas() {
+  const moedaOrigem = window.obterMoedaSelecionada?.("moeda1");
+  const moedaDestino = window.obterMoedaSelecionada?.("moeda2");
+
+  if (!moedaOrigem || !moedaDestino) {
+    return false;
+  }
+
+  window.aplicarMoedaSelecionada?.("moeda1", moedaDestino);
+  window.aplicarMoedaSelecionada?.("moeda2", moedaOrigem);
+  window.atualizarSugestoesMoeda?.("moeda1");
+  window.atualizarSugestoesMoeda?.("moeda2");
+  await window.converterMoeda?.();
+  return true;
+}
+
+window.inverterMoedasSelecionadas = inverterMoedasSelecionadas;

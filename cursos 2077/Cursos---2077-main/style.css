@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #fff;
+  margin: 0;
+}
+
+header {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(90deg, #0ea5e9, #9333ea);
+}
+
+main {
+  padding: 20px;
+}
+
+.search {
+  margin-bottom: 20px;
+}
+
+select {
+  padding: 10px;
+  width: 250px;
+}
+
+#cursoInfo {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.hidden {
+  display: none;
+}
+
+img {
+  max-width: 300px;
+  margin: 10px 0;
+  border-radius: 10px;
+}

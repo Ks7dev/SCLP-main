@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos 2077</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Olá, somos da Cursos 2077</h1>
+    <p>Inspirados pela inovação de NightCity, criamos uma plataforma futurista onde o conhecimento evolui junto com a tecnologia. Nosso objetivo é conectar você ao futuro através da educação.</p>
+  </header>
+
+  <main>
+    <section class="search">
+      <label for="cursoSelect">Escolha um curso:</label>
+      <select id="cursoSelect">
+        <option value="">Selecione...</option>
+      </select>
+    </section>
+
+    <section id="cursoInfo" class="hidden">
+      <h2 id="titulo"></h2>
+      <img id="imagem" src="" alt="Imagem do curso">
+      <p id="descricao"></p>
+      <p id="area"></p>
+      <p id="modulos"></p>
+      <p id="horasModulo"></p>
+      <p id="horasTotal"></p>
+      <p id="preco"></p>
+    </section>
+  </main>
+
+  <script src="bd.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
