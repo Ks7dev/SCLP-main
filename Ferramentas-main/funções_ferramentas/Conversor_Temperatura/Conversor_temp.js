@@ -46,38 +46,6 @@ function formatarNumeroTemperatura(valor) {
   }).format(valor);
 }
 
-function obterResumoEscalaTemperatura(unidade) {
-  if (!unidade) {
-    return "";
-  }
-
-  if (unidade.sigla === "c") {
-    return "Agua congela a 0 °C e ferve a 100 °C.";
-  }
-
-  if (unidade.sigla === "f") {
-    return "Agua congela a 32 °F e ferve a 212 °F.";
-  }
-
-  return "Zero absoluto corresponde a 0 K.";
-}
-
-function converterTemperaturaValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
-  const unidadeOrigem = obterUnidadeTemperatura(unidadeOrigemSigla);
-  const unidadeDestino = obterUnidadeTemperatura(unidadeDestinoSigla);
-
-  if (!unidadeOrigem || !unidadeDestino) {
-    throw new Error("Selecione unidades validas para realizar a conversao.");
-  }
-
-  const valorEmKelvin = unidadeOrigem.paraKelvin(valor);
-
-  return unidadeDestino.deKelvin(valorEmKelvin);
-}
-
-window.converterTemperaturaValor = converterTemperaturaValor;
-window.formatarNumeroTemperatura = formatarNumeroTemperatura;
-
 function atualizarSelectTemperaturaDestino(unidadeDestinoPreferida) {
   const selectOrigem = document.getElementById("temperatura-origem");
   const selectDestino = document.getElementById("temperatura-destino");
@@ -95,6 +63,35 @@ function atualizarSelectTemperaturaDestino(unidadeDestinoPreferida) {
 
   selectDestino.innerHTML = criarOpcoesTemperatura(unidadeDestino, unidadeOrigem);
   window.garantirValorSelect?.(selectDestino, unidadeDestino);
+}
+
+function converterTemperaturaValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
+  const unidadeOrigem = obterUnidadeTemperatura(unidadeOrigemSigla);
+  const unidadeDestino = obterUnidadeTemperatura(unidadeDestinoSigla);
+
+  if (!unidadeOrigem || !unidadeDestino) {
+    throw new Error("Selecione unidades validas para realizar a conversao.");
+  }
+
+  const valorEmKelvin = unidadeOrigem.paraKelvin(valor);
+
+  return unidadeDestino.deKelvin(valorEmKelvin);
+}
+
+function obterResumoEscalaTemperatura(unidade) {
+  if (!unidade) {
+    return "";
+  }
+
+  if (unidade.sigla === "c") {
+    return "Agua congela a 0 °C e ferve a 100 °C.";
+  }
+
+  if (unidade.sigla === "f") {
+    return "Agua congela a 32 °F e ferve a 212 °F.";
+  }
+
+  return "Zero absoluto corresponde a 0 K.";
 }
 
 function converterTemperatura(event) {
