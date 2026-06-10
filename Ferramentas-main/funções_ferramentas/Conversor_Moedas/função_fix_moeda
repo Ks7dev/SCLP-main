@@ -1,0 +1,45 @@
+function aplicarModoFixMoeda() {
+  const toggleFix = document.getElementById("toggle-fix-moeda");
+  const inputMoedaOrigem = document.getElementById("moeda1");
+  const inputMoedaDestino = document.getElementById("moeda2");
+
+  if (!toggleFix || !inputMoedaOrigem || !inputMoedaDestino) {
+    return false;
+  }
+
+  const modoFixAtivo = toggleFix.checked;
+  const moedaOrigemAtual = window.obterMoedaSelecionada?.("moeda1");
+  const moedaDestinoAtual = window.obterMoedaSelecionada?.("moeda2");
+
+  if (!modoFixAtivo) {
+    window.atualizarSugestoesMoeda?.("moeda1");
+    window.atualizarSugestoesMoeda?.("moeda2");
+    return false;
+  }
+
+  const proximaOrigem = ["BRL", "USD"].includes(moedaOrigemAtual?.sigla) ? moedaOrigemAtual.sigla : "BRL";
+  const proximoDestino =
+    ["BRL", "USD"].includes(moedaDestinoAtual?.sigla) && moedaDestinoAtual.sigla !== proximaOrigem
+      ? moedaDestinoAtual.sigla
+      : proximaOrigem === "BRL"
+        ? "USD"
+        : "BRL";
+
+  const moedaOrigemFixa = window.resolverMoedaDigitada?.(proximaOrigem, "", true);
+  const moedaDestinoFixa = window.resolverMoedaDigitada?.(proximoDestino, proximaOrigem, true);
+
+  if (moedaOrigemFixa) {
+    window.aplicarMoedaSelecionada?.("moeda1", moedaOrigemFixa);
+  }
+
+  if (moedaDestinoFixa) {
+    window.aplicarMoedaSelecionada?.("moeda2", moedaDestinoFixa);
+  }
+
+  window.atualizarSugestoesMoeda?.("moeda1");
+  window.atualizarSugestoesMoeda?.("moeda2");
+
+  return true;
+}
+
+window.aplicarModoFixMoeda = aplicarModoFixMoeda;
