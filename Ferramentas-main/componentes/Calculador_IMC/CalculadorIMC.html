@@ -1,0 +1,144 @@
+<section class="
+  rounded-2xl
+  border
+  border-slate-200
+  dark:border-slate-800
+  overflow-hidden
+">
+  <header class="
+    border-b
+    border-slate-200
+    p-6
+    dark:border-slate-800
+  ">
+    <div>
+      <h2 class="text-2xl font-bold">Calculadora de IMC</h2>
+      <p class="mt-1 text-sm text-slate-500">
+        Informe peso, altura e genero para calcular o indice de massa corporal.
+      </p>
+    </div>
+  </header>
+
+  <form id="form-calculo-imc" class="space-y-5 p-6">
+    <div class="grid gap-4 md:grid-cols-2">
+      <label class="block">
+        <span class="text-sm font-medium">Peso (kg)</span>
+        <input
+          id="peso-imc"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="Ex.: 72"
+          class="
+            mt-2
+            w-full
+            rounded-xl
+            border
+            border-slate-300
+            bg-transparent
+            px-4
+            py-3
+            outline-none
+            focus:ring-2
+            focus:ring-primary
+            dark:border-slate-700
+          "
+        >
+      </label>
+
+      <label class="block">
+        <span class="text-sm font-medium">Altura (m)</span>
+        <input
+          id="altura-imc"
+          type="number"
+          min="0"
+          step="any"
+          placeholder="Ex.: 1.75"
+          class="
+            mt-2
+            w-full
+            rounded-xl
+            border
+            border-slate-300
+            bg-transparent
+            px-4
+            py-3
+            outline-none
+            focus:ring-2
+            focus:ring-primary
+            dark:border-slate-700
+          "
+        >
+      </label>
+    </div>
+
+    <label class="block">
+      <span class="text-sm font-medium">Genero</span>
+      <select
+        id="genero-imc"
+        class="
+          mt-2
+          w-full
+          rounded-xl
+          border
+          border-slate-300
+          bg-transparent
+          px-4
+          py-3
+          dark:border-slate-700
+        "
+      >
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+      </select>
+    </label>
+
+    <button
+      type="submit"
+      class="
+        w-full
+        rounded-xl
+        bg-primary
+        py-3
+        font-semibold
+        text-white
+        transition
+        hover:brightness-110
+      "
+    >
+      Calcular IMC
+    </button>
+  </form>
+
+  <footer class="
+    border-t
+    border-slate-200
+    bg-slate-50
+    px-6
+    py-4
+    dark:border-slate-800
+    dark:bg-slate-800/50
+  ">
+    <div class="space-y-3">
+      <div class="grid gap-3 md:grid-cols-[auto_1fr] md:items-end">
+        <div>
+          <small class="block text-slate-500">Resultado</small>
+          <strong id="resultado-imc" class="text-3xl font-bold">--</strong>
+        </div>
+
+        <div class="rounded-xl bg-white px-4 py-3 text-sm shadow-sm dark:bg-slate-900">
+          <small class="block text-slate-500">Classificacao</small>
+          <strong id="classificacao-imc" class="text-base font-semibold">Aguardando dados</strong>
+        </div>
+      </div>
+
+      <p id="descricao-imc" class="text-sm text-slate-500">
+        Preencha os campos e clique em calcular.
+      </p>
+
+      <p id="detalhe-imc" class="text-xs text-slate-500">
+        O resultado considera peso em quilogramas e altura em metros.
+      </p>
+    </div>
+  </footer>
+</section>
