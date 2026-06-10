@@ -78,3 +78,77 @@ window.calcularIMC = calcularIMC;
 window.classificarIMC = classificarIMC;
 window.formatarNumeroIMC = formatarNumeroIMC;
 window.obterResumoFaixasIMC = obterResumoFaixasIMC;
+
+function atualizarResultadoIMC({ valor = "--", classificacao = "Aguardando dados", descricao, detalhe }) {
+  const valorResultado = document.getElementById("resultado-imc");
+  const classificacaoResultado = document.getElementById("classificacao-imc");
+  const descricaoResultado = document.getElementById("descricao-imc");
+  const detalheResultado = document.getElementById("detalhe-imc");
+
+  if (!valorResultado || !classificacaoResultado || !descricaoResultado || !detalheResultado) {
+    return;
+  }
+
+  valorResultado.textContent = valor;
+  classificacaoResultado.textContent = classificacao;
+  descricaoResultado.textContent = descricao;
+  detalheResultado.textContent = detalhe;
+}
+
+function calcularEExibirIMC(event) {
+  if (event) {
+    event.preventDefault();
+  }
+
+  const pesoInput = document.getElementById("peso-imc");
+  const alturaInput = document.getElementById("altura-imc");
+  const generoInput = document.getElementById("genero-imc");
+
+  if (!pesoInput || !alturaInput || !generoInput) {
+    return;
+  }
+
+  const peso = window.obterNumeroCampo?.(pesoInput);
+  const altura = window.obterNumeroCampo?.(alturaInput);
+  const genero = window.obterValorCampo?.(generoInput);
+
+  if (!Number.isFinite(peso) || peso <= 0 || !Number.isFinite(altura) || altura <= 0) {
+    atualizarResultadoIMC({
+      descricao: "Informe peso e altura validos para calcular o IMC.",
+      detalhe: "Use peso em kg e altura em metros. Exemplo: 72 e 1,75."
+    });
+    return;
+  }
+
+  const imc = calcularIMC(peso, altura);
+  const faixa = classificarIMC(imc, genero);
+
+  atualizarResultadoIMC({
+    valor: formatarNumeroIMC(imc),
+    classificacao: faixa.rotulo,
+    descricao: faixa.descricao,
+    detalhe: `${obterResumoFaixasIMC(genero)} Formula: IMC = peso / altura^2.`
+  });
+}
+
+function inicializarEventosCalculadoraIMC() {
+  const form = document.getElementById("form-calculo-imc");
+  const generoInput = document.getElementById("genero-imc");
+
+  if (!form || !generoInput) {
+    return;
+  }
+
+  window.garantirValorSelect?.(generoInput, "masculino");
+  form.addEventListener("submit", calcularEExibirIMC);
+}
+
+async function renderizarCalculoIMC() {
+  await window.carregarConteudoFerramenta({
+    caminhoConteudo: "./componentes/Calculador_IMC/CalculadorIMC.html",
+    inicializar: inicializarEventosCalculadoraIMC,
+    mensagemErro: "Nao foi possivel carregar o componente da calculadora de IMC."
+  });
+}
+
+window.renderizarCalculoIMC = renderizarCalculoIMC;
