@@ -1,8 +1,76 @@
-https://economia.awesomeapi.com.br/json/daily/:moeda/:numero_dias
+const API_MOEDAS_BASE_URL = "https://economia.awesomeapi.com.br/json/last";
+const API_MOEDAS_DISPONIVEIS_URL = "https://economia.awesomeapi.com.br/xml/available/uniq";
 
+function normalizarNomeMoeda(nomeMoeda = "") {
+  return nomeMoeda
+    .replace(/\s+/g, " ")
+    .replace(/\s*\/\s*/g, "/")
+    .trim();
+}
 
-$ curl https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL?token=<API TOKEN>
+async function buscarMoedasDisponiveis() {
+  const response = await fetch(API_MOEDAS_DISPONIVEIS_URL);
 
-key: 754a9cbbc9d8afbcd716c93d6b4afcd03c36b86674985e5bfb798a2b0eaa3d68
+  if (!response.ok) {
+    throw new Error("Nao foi possivel consultar a lista de moedas agora.");
+  }
 
-moedas = moeda = `${selec_01}-${selec_02}`
+  const xmlTexto = await response.text();
+  const xml = new DOMParser().parseFromString(xmlTexto, "application/xml");
+  const erroXml = xml.querySelector("parsererror");
+
+  if (erroXml) {
+    throw new Error("A resposta da lista de moedas nao pode ser interpretada.");
+  }
+
+  const moedas = Array.from(xml.documentElement.children)
+    .map((node) => ({
+      sigla: node.tagName?.trim().toUpperCase(),
+      nome: normalizarNomeMoeda(node.textContent || "")
+    }))
+    .filter(({ sigla, nome }) => /^[A-Z]{2,10}$/.test(sigla) && nome)
+    .sort((moedaA, moedaB) => moedaA.sigla.localeCompare(moedaB.sigla, "pt-BR"));
+
+  if (!moedas.length) {
+    throw new Error("Nenhuma moeda disponivel foi encontrada.");
+  }
+
+  return moedas;
+}
+
+async function buscarCotacaoMoeda(moedaOrigem, moedaDestino) {
+  const parMoedas = `${moedaOrigem}-${moedaDestino}`;
+  const response = await fetch(`${API_MOEDAS_BASE_URL}/${parMoedas}`);
+
+  if (!response.ok) {
+    throw new Error("Desculpa o governo federal nao liberou verba para a consulta, pague o leao");
+  }
+
+  const dados = await response.json();
+  const chaveResposta = `${moedaOrigem}${moedaDestino}`;
+  const cotacao = dados[chaveResposta];
+
+  if (!cotacao || !cotacao.bid) {
+    throw new Error("Desculpa o governo federal nao liberou verba para a consulta, pague o leao");
+  }
+
+  return {
+    origem: moedaOrigem,
+    destino: moedaDestino,
+    taxa: Number(cotacao.bid),
+    compra: Number(cotacao.bid),
+    venda: Number(cotacao.ask),
+    maximo: Number(cotacao.high),
+    minimo: Number(cotacao.low),
+    variacao: Number(cotacao.varBid),
+    percentualVariacao: Number(cotacao.pctChange),
+    nomeOrigem: cotacao.name?.split("/")?.[0]?.trim() || moedaOrigem,
+    nomeDestino: cotacao.name?.split("/")?.[1]?.trim() || moedaDestino,
+    atualizacao: cotacao.create_date || "",
+    timestamp: cotacao.timestamp || "",
+    par: cotacao.code && cotacao.codein ? `${cotacao.code}-${cotacao.codein}` : parMoedas
+  };
+}
+
+window.buscarMoedasDisponiveis = buscarMoedasDisponiveis;
+window.buscarCotacaoMoeda = buscarCotacaoMoeda;
