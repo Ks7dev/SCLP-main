@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ferramentas de Cálculo</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#991B1B"
+          }
+        }
+      }
+    }
+  </script>
+
+</head>
+
+<body class="
+        min-h-screen
+        bg-slate-100
+        text-slate-800
+        dark:bg-slate-950
+        dark:text-slate-100
+        transition-colors
+    ">
+
+  <!-- HEADER -->
+  <header class="
+            sticky top-0 z-50
+            border-b
+            border-slate-200
+            dark:border-slate-800
+            bg-white/80
+            dark:bg-slate-900/80
+            backdrop-blur
+        ">
+
+    <nav class="
+                mx-auto
+                max-w-7xl
+                h-16
+                px-4
+                flex
+                items-center
+                justify-between
+            ">
+
+      <h1 class="text-lg font-semibold">
+        Ferramentas de Cálculo
+      </h1>
+
+      <!-- SWITCH TEMA -->
+      <label class="
+                    relative
+                    inline-flex
+                    cursor-pointer
+                    items-center
+                ">
+
+        <input id="theme-toggle" type="checkbox" class="peer sr-only">
+
+        <span class="
+                        h-6
+                        w-11
+                        rounded-full
+                        bg-slate-300
+                        transition
+                        peer-checked:bg-primary
+                    "></span>
+
+        <span class="
+                        absolute
+                        left-1
+                        h-4
+                        w-4
+                        rounded-full
+                        bg-white
+                        transition
+                        peer-checked:translate-x-5
+                    "></span>
+
+      </label>
+
+    </nav>
+
+  </header>
+
+  <!-- MAIN -->
+  <main class="
+            mx-auto
+            max-w-7xl
+            p-4
+            lg:p-6
+            grid
+            gap-6
+            lg:grid-cols-[250px_1fr]
+        ">
+
+    <!-- SIDEBAR -->
+    <aside class="
+                rounded-2xl
+                bg-white
+                dark:bg-slate-900
+                shadow-sm
+                p-4
+            ">
+
+      <h2 class="mb-4 font-medium">
+        Ferramentas
+      </h2>
+
+      <menu class="space-y-3">
+
+        <li>
+          <button class="
+                            w-full
+                            rounded-xl
+                            bg-primary
+                            py-3
+                            text-white
+                            transition
+                            hover:scale-[1.02]
+                        ">
+            Conversor de Moedas
+          </button>
+        </li>
+
+        <li>
+          <button class="
+                            w-full
+                            rounded-xl
+                            bg-primary
+                            py-3
+                            text-white
+                            transition
+                            hover:scale-[1.02]
+                        ">
+            Cálculo de IMC
+          </button>
+        </li>
+
+        <li>
+          <button class="
+                            w-full
+                            rounded-xl
+                            bg-primary
+                            py-3
+                            text-white
+                            transition
+                            hover:scale-[1.02]
+                        ">
+            Conversor de Temperatura
+          </button>
+        </li>
+        <li>
+          <button class="
+                            w-full
+                            rounded-xl
+                            bg-primary
+                            py-3
+                            text-white
+                            transition
+                            hover:scale-[1.02]
+                        ">
+            Conversor de Velocidade
+          </button>
+        </li>
+        <li>
+          <button class="
+                            w-full
+                            rounded-xl
+                            bg-primary
+                            py-3
+                            text-white
+                            transition
+                            hover:scale-[1.02]
+                        ">
+            Conversor de Massa
+          </button>
+        </li>
+        <li>
+          <button class="
+                            w-full
+                            rounded-xl
+                            bg-primary
+                            py-3
+                            text-white
+                            transition
+                            hover:scale-[1.02]
+                        ">
+            Conversor de Massa
+          </button>
+        </li>
+
+
+      </menu>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <!-- CONTEÚDO -->
+    <section class="
+        rounded-2xl
+        bg-white
+        dark:bg-slate-900
+        shadow-sm
+        p-6
+        min-h-[600px]
+    ">
+
+      <article id="tool-container" class="
+            max-w-2xl
+            mx-auto
+        ">
+
+        <!-- COMPONENTE: CONVERSOR DE MOEDAS -->
+        <section class="
+                rounded-2xl
+                border
+                border-slate-200
+                dark:border-slate-800
+                overflow-hidden
+            ">
+
+          <header class="
+                    p-6
+                    border-b
+                    border-slate-200
+                    dark:border-slate-800
+                ">
+
+            <h2 class="text-2xl font-bold">
+              Conversor de Moedas
+            </h2>
+
+            <p class="
+                        mt-1
+                        text-sm
+                        text-slate-500
+                    ">
+              Converta valores entre moedas internacionais.
+            </p>
+
+          </header>
+
+          <form class="p-6 space-y-5">
+
+            <label class="block">
+
+              <span class="
+                            text-sm
+                            font-medium
+                        ">
+                Valor
+              </span>
+
+              <input type="number" placeholder="0,00" class="
+                            mt-2
+                            w-full
+                            rounded-xl
+                            border
+                            border-slate-300
+                            dark:border-slate-700
+                            bg-transparent
+                            px-4
+                            py-3
+                            outline-none
+                            focus:ring-2
+                            focus:ring-primary
+                        ">
+
+            </label>
+
+            <fieldset class="
+                        grid
+                        gap-4
+                        md:grid-cols-[1fr_auto_1fr]
+                        items-end
+                    ">
+
+              <label>
+
+                <span class="
+                                text-sm
+                                font-medium
+                            ">
+                  De
+                </span>
+
+                <select class="
+                                mt-2
+                                w-full
+                                rounded-xl
+                                border
+                                border-slate-300
+                                dark:border-slate-700
+                                bg-transparent
+                                px-4
+                                py-3
+                            ">
+                  <option>BRL</option>
+                  <option>USD</option>
+                  <option>EUR</option>
+                </select>
+
+              </label>
+
+              <button type="button" aria-label="Inverter moedas" class="
+                            h-12
+                            w-12
+                            rounded-xl
+                            bg-slate-100
+                            dark:bg-slate-800
+                            hover:scale-105
+                            transition
+                        ">
+                ⇄
+              </button>
+
+              <label>
+
+                <span class="
+                                text-sm
+                                font-medium
+                            ">
+                  Para
+                </span>
+
+                <select class="
+                                mt-2
+                                w-full
+                                rounded-xl
+                                border
+                                border-slate-300
+                                dark:border-slate-700
+                                bg-transparent
+                                px-4
+                                py-3
+                            ">
+                  <option>USD</option>
+                  <option>BRL</option>
+                  <option>EUR</option>
+                </select>
+
+              </label>
+
+            </fieldset>
+
+            <button type="submit" class="
+                        w-full
+                        rounded-xl
+                        bg-primary
+                        py-3
+                        font-semibold
+                        text-white
+                        transition
+                        hover:brightness-110
+                    ">
+              Converter
+            </button>
+
+          </form>
+
+          <footer class="
+                    border-t
+                    border-slate-200
+                    dark:border-slate-800
+                    bg-slate-50
+                    dark:bg-slate-800/50
+                    px-6
+                    py-4
+                ">
+
+            <small class="
+                        block
+                        text-slate-500
+                    ">
+              Resultado
+            </small>
+
+            <strong class="
+                        text-3xl
+                        font-bold
+                    ">
+              US$ 176,54
+            </strong>
+
+          </footer>
+
+        </section>
+
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="
+            border-t
+            border-slate-200
+            dark:border-slate-800
+        ">
+
+    <p class="
+                py-4
+                text-center
+                text-sm
+                text-slate-500
+            ">
+      © 2026 Ferramentas de Cálculo
+    </p>
+
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+
+    toggle.addEventListener("change", () => {
+      html.classList.toggle("dark");
+    });
+  </script>
+
+</body>
+
+</html>

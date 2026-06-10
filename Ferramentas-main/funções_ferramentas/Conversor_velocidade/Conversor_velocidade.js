@@ -1,0 +1,1 @@
+km/h ,milhas/h,mt/s,pés/s, nós,mach
