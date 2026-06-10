@@ -1,0 +1,149 @@
+<section class="
+  rounded-2xl
+  border
+  border-slate-200
+  dark:border-slate-800
+  overflow-hidden
+">
+  <header class="
+    p-6
+    border-b
+    border-slate-200
+    dark:border-slate-800
+  ">
+    <div>
+      <h2 class="text-2xl font-bold">Conversor de Temperatura</h2>
+      <p class="mt-1 text-sm text-slate-500">
+        Converta entre Celsius, Fahrenheit e Kelvin usando Kelvin como escala base.
+      </p>
+    </div>
+  </header>
+
+  <form id="form-conversor-temperatura" class="p-6 space-y-5">
+    <label class="block">
+      <span class="text-sm font-medium">Valor</span>
+      <input
+        id="valor-temperatura"
+        type="number"
+        step="any"
+        value=""
+        placeholder="0"
+        class="
+          mt-2
+          w-full
+          rounded-xl
+          border
+          border-slate-300
+          dark:border-slate-700
+          bg-transparent
+          px-4
+          py-3
+          outline-none
+          focus:ring-2
+          focus:ring-primary
+        "
+      >
+    </label>
+
+    <fieldset class="
+      grid
+      gap-4
+      md:grid-cols-[1fr_auto_1fr]
+      items-end
+    ">
+      <label>
+        <span class="text-sm font-medium">De</span>
+        <select
+          id="temperatura-origem"
+          class="
+            mt-2
+            w-full
+            rounded-xl
+            border
+            border-slate-300
+            dark:border-slate-700
+            bg-transparent
+            px-4
+            py-3
+          "
+        ></select>
+      </label>
+
+      <button
+        id="inverter-temperaturas"
+        type="button"
+        aria-label="Inverter unidades"
+        class="
+          h-12
+          w-12
+          rounded-xl
+          bg-slate-100
+          dark:bg-slate-800
+          hover:scale-105
+          transition
+        "
+      >
+        &harr;
+      </button>
+
+      <label>
+        <span class="text-sm font-medium">Para</span>
+        <select
+          id="temperatura-destino"
+          class="
+            mt-2
+            w-full
+            rounded-xl
+            border
+            border-slate-300
+            dark:border-slate-700
+            bg-transparent
+            px-4
+            py-3
+          "
+        ></select>
+      </label>
+    </fieldset>
+
+    <button
+      type="submit"
+      class="
+        w-full
+        rounded-xl
+        bg-primary
+        py-3
+        font-semibold
+        text-white
+        transition
+        hover:brightness-110
+      "
+    >
+      Converter
+    </button>
+  </form>
+
+  <footer class="
+    border-t
+    border-slate-200
+    dark:border-slate-800
+    bg-slate-50
+    dark:bg-slate-800/50
+    px-6
+    py-4
+  ">
+    <div class="space-y-3">
+      <div>
+        <small class="block text-slate-500">Resultado</small>
+        <strong id="resultado-temperatura" class="text-3xl font-bold">0</strong>
+      </div>
+
+      <p id="formula-temperatura" class="text-sm text-slate-500">
+        Preencha os campos e clique em converter.
+      </p>
+
+      <p id="info-temperatura" class="text-xs text-slate-500">
+        Unidades suportadas: Celsius, Fahrenheit e Kelvin.
+      </p>
+    </div>
+  </footer>
+</section>
