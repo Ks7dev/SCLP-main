@@ -113,7 +113,7 @@ function formatarValorMonetario(valor, moeda) {
 }
 
 function atualizarInfoTooltip(conversao) {
-  const tooltip = document.getElementById("tooltip-cotacao");
+  const tooltip = window.obterElementoCampo?.("tooltip-cotacao");
 
   if (!tooltip) {
     return;
@@ -158,11 +158,11 @@ async function carregarMoedasDisponiveis() {
 }
 
 function obterCampoMoeda(campoId) {
-  return document.getElementById(campoId);
+  return window.obterElementoCampo?.(campoId) || null;
 }
 
 function obterDatalistMoeda(campoId) {
-  return document.getElementById(campoId === "moeda1" ? "lista-moedas1" : "lista-moedas2");
+  return window.obterElementoCampo?.(campoId === "moeda1" ? "lista-moedas1" : "lista-moedas2") || null;
 }
 
 function obterMoedaSelecionada(campoId) {
@@ -193,7 +193,7 @@ function aplicarMoedaSelecionada(campoId, moeda = null) {
 function atualizarSugestoesMoeda(campoId) {
   const input = obterCampoMoeda(campoId);
   const datalist = obterDatalistMoeda(campoId);
-  const toggleFix = document.getElementById("toggle-fix-moeda");
+  const toggleFix = window.obterElementoCampo?.("toggle-fix-moeda");
   const campoOposto = campoId === "moeda1" ? "moeda2" : "moeda1";
   const moedaBloqueada = obterMoedaSelecionada(campoOposto)?.sigla || "";
 
@@ -210,7 +210,7 @@ function atualizarSugestoesMoeda(campoId) {
 
 function sincronizarCampoMoeda(campoId) {
   const input = obterCampoMoeda(campoId);
-  const toggleFix = document.getElementById("toggle-fix-moeda");
+  const toggleFix = window.obterElementoCampo?.("toggle-fix-moeda");
   const campoOposto = campoId === "moeda1" ? "moeda2" : "moeda1";
   const moedaBloqueada = obterMoedaSelecionada(campoOposto)?.sigla || "";
   const moedaResolvida = resolverMoedaDigitada(
@@ -265,11 +265,14 @@ async function converterMoeda(event) {
     event.preventDefault();
   }
 
-  const valorInput = document.getElementById("valor-moeda");
-  const selectMoedaOrigem = document.getElementById("moeda1");
-  const selectMoedaDestino = document.getElementById("moeda2");
-  const resultado = document.getElementById("resultado-conversao");
-  const cotacaoInfo = document.getElementById("cotacao-info");
+  const { valorInput, selectMoedaOrigem, selectMoedaDestino, resultado, cotacaoInfo } =
+    window.obterElementosCampos?.({
+      valorInput: "valor-moeda",
+      selectMoedaOrigem: "moeda1",
+      selectMoedaDestino: "moeda2",
+      resultado: "resultado-conversao",
+      cotacaoInfo: "cotacao-info"
+    }) || {};
 
   if (!valorInput || !selectMoedaOrigem || !selectMoedaDestino || !resultado || !cotacaoInfo) {
     return;
@@ -311,11 +314,13 @@ async function converterMoeda(event) {
 }
 
 async function inicializarEventosConversor() {
-  const form = document.getElementById("form-conversor-moedas");
-  const botaoInverter = document.getElementById("inverter-moedas");
-  const toggleFix = document.getElementById("toggle-fix-moeda");
-  const resultado = document.getElementById("resultado-conversao");
-  const cotacaoInfo = document.getElementById("cotacao-info");
+  const { form, botaoInverter, toggleFix, resultado, cotacaoInfo } = window.obterElementosCampos?.({
+    form: "form-conversor-moedas",
+    botaoInverter: "inverter-moedas",
+    toggleFix: "toggle-fix-moeda",
+    resultado: "resultado-conversao",
+    cotacaoInfo: "cotacao-info"
+  }) || {};
 
   if (!form || !botaoInverter || !toggleFix || !resultado || !cotacaoInfo) {
     return;

@@ -1,7 +1,9 @@
 function aplicarModoFixMoeda() {
-  const toggleFix = document.getElementById("toggle-fix-moeda");
-  const inputMoedaOrigem = document.getElementById("moeda1");
-  const inputMoedaDestino = document.getElementById("moeda2");
+  const { toggleFix, inputMoedaOrigem, inputMoedaDestino } = window.obterElementosCampos?.({
+    toggleFix: "toggle-fix-moeda",
+    inputMoedaOrigem: "moeda1",
+    inputMoedaDestino: "moeda2"
+  }) || {};
 
   if (!toggleFix || !inputMoedaOrigem || !inputMoedaDestino) {
     return false;

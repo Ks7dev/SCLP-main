@@ -38,7 +38,7 @@ const unidadesVelocidade = [
 ];
 
 function obterUnidadeVelocidade(sigla) {
-  return unidadesVelocidade.find((unidade) => unidade.sigla === sigla);
+  return window.obterOpcaoColecao?.(unidadesVelocidade, sigla) || null;
 }
 
 function criarOpcoesVelocidade(unidadeSelecionada, unidadeBloqueada = "") {
@@ -55,15 +55,14 @@ function criarOpcoesVelocidade(unidadeSelecionada, unidadeBloqueada = "") {
 }
 
 function formatarNumeroVelocidade(valor) {
-  return new Intl.NumberFormat("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 4
-  }).format(valor);
+  return window.formatarNumeroPadrao?.(valor, { maximumFractionDigits: 4 }) || String(valor);
 }
 
 function atualizarSelectVelocidadeDestino(unidadeDestinoPreferida) {
-  const selectOrigem = document.getElementById("velocidade-origem");
-  const selectDestino = document.getElementById("velocidade-destino");
+  const { selectOrigem, selectDestino } = window.obterElementosCampos?.({
+    selectOrigem: "velocidade-origem",
+    selectDestino: "velocidade-destino"
+  }) || {};
 
   if (!selectOrigem || !selectDestino) {
     return;
@@ -98,12 +97,15 @@ function converterVelocidade(event) {
     event.preventDefault();
   }
 
-  const valorInput = document.getElementById("valor-velocidade");
-  const selectOrigem = document.getElementById("velocidade-origem");
-  const selectDestino = document.getElementById("velocidade-destino");
-  const resultado = document.getElementById("resultado-velocidade");
-  const formula = document.getElementById("formula-velocidade");
-  const info = document.getElementById("info-velocidade");
+  const { valorInput, selectOrigem, selectDestino, resultado, formula, info } =
+    window.obterElementosCampos?.({
+      valorInput: "valor-velocidade",
+      selectOrigem: "velocidade-origem",
+      selectDestino: "velocidade-destino",
+      resultado: "resultado-velocidade",
+      formula: "formula-velocidade",
+      info: "info-velocidade"
+    }) || {};
 
   if (!valorInput || !selectOrigem || !selectDestino || !resultado || !formula || !info) {
     return;
@@ -134,10 +136,12 @@ function converterVelocidade(event) {
 }
 
 function inicializarEventosConversorVelocidade() {
-  const form = document.getElementById("form-conversor-velocidade");
-  const selectOrigem = document.getElementById("velocidade-origem");
-  const selectDestino = document.getElementById("velocidade-destino");
-  const botaoInverter = document.getElementById("inverter-velocidades");
+  const { form, selectOrigem, selectDestino, botaoInverter } = window.obterElementosCampos?.({
+    form: "form-conversor-velocidade",
+    selectOrigem: "velocidade-origem",
+    selectDestino: "velocidade-destino",
+    botaoInverter: "inverter-velocidades"
+  }) || {};
 
   if (!form || !selectOrigem || !selectDestino || !botaoInverter) {
     return;

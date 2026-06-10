@@ -6,6 +6,13 @@ function obterElementoCampo(referencia) {
   return referencia || null;
 }
 
+function obterElementosCampos(referencias = {}) {
+  return Object.entries(referencias).reduce((elementos, [chave, referencia]) => {
+    elementos[chave] = obterElementoCampo(referencia);
+    return elementos;
+  }, {});
+}
+
 function obterValorCampo(referencia) {
   const campo = obterElementoCampo(referencia);
 
@@ -28,6 +35,28 @@ function obterNumeroCampo(referencia) {
   }
 
   return Number(valor.replace(",", "."));
+}
+
+function obterOpcaoColecao(colecao = [], valor, chave = "sigla") {
+  if (!Array.isArray(colecao)) {
+    return null;
+  }
+
+  return colecao.find((item) => item?.[chave] === valor) || null;
+}
+
+function formatarNumeroPadrao(
+  valor,
+  {
+    locale = "pt-BR",
+    minimumFractionDigits = 0,
+    maximumFractionDigits = 2
+  } = {}
+) {
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits,
+    maximumFractionDigits
+  }).format(valor);
 }
 
 function garantirValorSelect(referencia, valorPreferido = "") {
@@ -54,7 +83,11 @@ function garantirValorSelect(referencia, valorPreferido = "") {
   return select.value;
 }
 
+window.obterElementoCampo = obterElementoCampo;
 window.obterValorCampo = obterValorCampo;
 window.campoFoiPreenchido = campoFoiPreenchido;
 window.obterNumeroCampo = obterNumeroCampo;
+window.obterElementosCampos = obterElementosCampos;
+window.obterOpcaoColecao = obterOpcaoColecao;
+window.formatarNumeroPadrao = formatarNumeroPadrao;
 window.garantirValorSelect = garantirValorSelect;

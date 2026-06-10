@@ -23,7 +23,7 @@ const unidadesTemperatura = [
 ];
 
 function obterUnidadeTemperatura(sigla) {
-  return unidadesTemperatura.find((unidade) => unidade.sigla === sigla);
+  return window.obterOpcaoColecao?.(unidadesTemperatura, sigla) || null;
 }
 
 function criarOpcoesTemperatura(unidadeSelecionada, unidadeBloqueada = "") {
@@ -40,15 +40,14 @@ function criarOpcoesTemperatura(unidadeSelecionada, unidadeBloqueada = "") {
 }
 
 function formatarNumeroTemperatura(valor) {
-  return new Intl.NumberFormat("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2
-  }).format(valor);
+  return window.formatarNumeroPadrao?.(valor, { maximumFractionDigits: 2 }) || String(valor);
 }
 
 function atualizarSelectTemperaturaDestino(unidadeDestinoPreferida) {
-  const selectOrigem = document.getElementById("temperatura-origem");
-  const selectDestino = document.getElementById("temperatura-destino");
+  const { selectOrigem, selectDestino } = window.obterElementosCampos?.({
+    selectOrigem: "temperatura-origem",
+    selectDestino: "temperatura-destino"
+  }) || {};
 
   if (!selectOrigem || !selectDestino) {
     return;
@@ -99,12 +98,15 @@ function converterTemperatura(event) {
     event.preventDefault();
   }
 
-  const valorInput = document.getElementById("valor-temperatura");
-  const selectOrigem = document.getElementById("temperatura-origem");
-  const selectDestino = document.getElementById("temperatura-destino");
-  const resultado = document.getElementById("resultado-temperatura");
-  const formula = document.getElementById("formula-temperatura");
-  const info = document.getElementById("info-temperatura");
+  const { valorInput, selectOrigem, selectDestino, resultado, formula, info } =
+    window.obterElementosCampos?.({
+      valorInput: "valor-temperatura",
+      selectOrigem: "temperatura-origem",
+      selectDestino: "temperatura-destino",
+      resultado: "resultado-temperatura",
+      formula: "formula-temperatura",
+      info: "info-temperatura"
+    }) || {};
 
   if (!valorInput || !selectOrigem || !selectDestino || !resultado || !formula || !info) {
     return;
@@ -133,10 +135,12 @@ function converterTemperatura(event) {
 }
 
 function inicializarEventosConversorTemperatura() {
-  const form = document.getElementById("form-conversor-temperatura");
-  const selectOrigem = document.getElementById("temperatura-origem");
-  const selectDestino = document.getElementById("temperatura-destino");
-  const botaoInverter = document.getElementById("inverter-temperaturas");
+  const { form, selectOrigem, selectDestino, botaoInverter } = window.obterElementosCampos?.({
+    form: "form-conversor-temperatura",
+    selectOrigem: "temperatura-origem",
+    selectDestino: "temperatura-destino",
+    botaoInverter: "inverter-temperaturas"
+  }) || {};
 
   if (!form || !selectOrigem || !selectDestino || !botaoInverter) {
     return;

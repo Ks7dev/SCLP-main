@@ -1,28 +1,27 @@
 function formatarNumeroRegraTres(valor) {
-  return new Intl.NumberFormat("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 4
-  }).format(valor);
+  return window.formatarNumeroPadrao?.(valor, { maximumFractionDigits: 4 }) || String(valor);
 }
 
 function obterModoRegraTres() {
-  const toggle = document.getElementById("toggle-regra-composta");
+  const toggle = window.obterElementoCampo?.("toggle-regra-composta");
 
   return toggle?.checked ? "composta" : "simples";
 }
 
 function obterElementosRegraTres() {
-  return {
-    tituloModo: document.getElementById("titulo-modo-regra-tres"),
-    descricaoModo: document.getElementById("descricao-modo-regra-tres"),
-    preview: document.getElementById("preview-regra-tres"),
-    blocoSimples: document.getElementById("bloco-regra-simples"),
-    blocoComposta: document.getElementById("bloco-regra-composta"),
-    rotuloToggle: document.getElementById("rotulo-toggle-regra"),
-    resultado: document.getElementById("resultado-regra-tres"),
-    formula: document.getElementById("formula-regra-tres"),
-    info: document.getElementById("info-regra-tres")
-  };
+  return (
+    window.obterElementosCampos?.({
+      tituloModo: "titulo-modo-regra-tres",
+      descricaoModo: "descricao-modo-regra-tres",
+      preview: "preview-regra-tres",
+      blocoSimples: "bloco-regra-simples",
+      blocoComposta: "bloco-regra-composta",
+      rotuloToggle: "rotulo-toggle-regra",
+      resultado: "resultado-regra-tres",
+      formula: "formula-regra-tres",
+      info: "info-regra-tres"
+    }) || {}
+  );
 }
 
 function atualizarMensagemPadraoRegraTres(ehComposta) {
@@ -94,9 +93,11 @@ function renderizarErroRegraTres(mensagem, detalhe) {
 }
 
 function calcularResultadoRegraTresSimples() {
-  const inputA = document.getElementById("valor-a");
-  const inputB = document.getElementById("valor-b");
-  const inputC = document.getElementById("valor-c");
+  const { inputA, inputB, inputC } = window.obterElementosCampos?.({
+    inputA: "valor-a",
+    inputB: "valor-b",
+    inputC: "valor-c"
+  }) || {};
   const { resultado, formula, info } = obterElementosRegraTres();
 
   if (!inputA || !inputB || !inputC || !resultado || !formula || !info) {
@@ -128,7 +129,9 @@ function calcularResultadoRegraTresSimples() {
 }
 
 function calcularResultadoRegraTresComposta() {
-  const valorBaseInput = document.getElementById("valor-base-composta");
+  const { valorBaseInput } = window.obterElementosCampos?.({
+    valorBaseInput: "valor-base-composta"
+  }) || {};
   const { resultado, formula, info } = obterElementosRegraTres();
 
   if (!valorBaseInput || !resultado || !formula || !info) {
@@ -176,10 +179,12 @@ function calcularResultadoRegraTres(event) {
 }
 
 function inicializarEventosRegraTres() {
-  const form = document.getElementById("form-regra-tres");
-  const toggle = document.getElementById("toggle-regra-composta");
-  const relacao1 = document.getElementById("fator-1-relacao");
-  const relacao2 = document.getElementById("fator-2-relacao");
+  const { form, toggle, relacao1, relacao2 } = window.obterElementosCampos?.({
+    form: "form-regra-tres",
+    toggle: "toggle-regra-composta",
+    relacao1: "fator-1-relacao",
+    relacao2: "fator-2-relacao"
+  }) || {};
 
   if (!form || !toggle || !relacao1 || !relacao2) {
     return;

@@ -60,10 +60,7 @@ function classificarIMC(imc, genero) {
 }
 
 function formatarNumeroIMC(valor) {
-  return new Intl.NumberFormat("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2
-  }).format(valor);
+  return window.formatarNumeroPadrao?.(valor, { maximumFractionDigits: 2 }) || String(valor);
 }
 
 function obterResumoFaixasIMC(genero) {
@@ -75,10 +72,13 @@ function obterResumoFaixasIMC(genero) {
 }
 
 function atualizarResultadoIMC({ valor = "--", classificacao = "Aguardando dados", descricao, detalhe }) {
-  const valorResultado = document.getElementById("resultado-imc");
-  const classificacaoResultado = document.getElementById("classificacao-imc");
-  const descricaoResultado = document.getElementById("descricao-imc");
-  const detalheResultado = document.getElementById("detalhe-imc");
+  const { valorResultado, classificacaoResultado, descricaoResultado, detalheResultado } =
+    window.obterElementosCampos?.({
+      valorResultado: "resultado-imc",
+      classificacaoResultado: "classificacao-imc",
+      descricaoResultado: "descricao-imc",
+      detalheResultado: "detalhe-imc"
+    }) || {};
 
   if (!valorResultado || !classificacaoResultado || !descricaoResultado || !detalheResultado) {
     return;
@@ -95,9 +95,11 @@ function calcularEExibirIMC(event) {
     event.preventDefault();
   }
 
-  const pesoInput = document.getElementById("peso-imc");
-  const alturaInput = document.getElementById("altura-imc");
-  const generoInput = document.getElementById("genero-imc");
+  const { pesoInput, alturaInput, generoInput } = window.obterElementosCampos?.({
+    pesoInput: "peso-imc",
+    alturaInput: "altura-imc",
+    generoInput: "genero-imc"
+  }) || {};
 
   if (!pesoInput || !alturaInput || !generoInput) {
     return;
@@ -127,8 +129,10 @@ function calcularEExibirIMC(event) {
 }
 
 function inicializarEventosCalculadoraIMC() {
-  const form = document.getElementById("form-calculo-imc");
-  const generoInput = document.getElementById("genero-imc");
+  const { form, generoInput } = window.obterElementosCampos?.({
+    form: "form-calculo-imc",
+    generoInput: "genero-imc"
+  }) || {};
 
   if (!form || !generoInput) {
     return;

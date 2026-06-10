@@ -38,7 +38,7 @@ const unidadesMassa = [
 ];
 
 function obterUnidadeMassa(sigla) {
-  return unidadesMassa.find((unidade) => unidade.sigla === sigla);
+  return window.obterOpcaoColecao?.(unidadesMassa, sigla) || null;
 }
 
 function criarOpcoesMassa(unidadeSelecionada, unidadeBloqueada = "") {
@@ -55,15 +55,14 @@ function criarOpcoesMassa(unidadeSelecionada, unidadeBloqueada = "") {
 }
 
 function formatarNumeroMassa(valor) {
-  return new Intl.NumberFormat("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 6
-  }).format(valor);
+  return window.formatarNumeroPadrao?.(valor, { maximumFractionDigits: 6 }) || String(valor);
 }
 
 function atualizarSelectMassaDestino(unidadeDestinoPreferida) {
-  const selectOrigem = document.getElementById("massa-origem");
-  const selectDestino = document.getElementById("massa-destino");
+  const { selectOrigem, selectDestino } = window.obterElementosCampos?.({
+    selectOrigem: "massa-origem",
+    selectDestino: "massa-destino"
+  }) || {};
 
   if (!selectOrigem || !selectDestino) {
     return;
@@ -98,12 +97,15 @@ function converterMassa(event) {
     event.preventDefault();
   }
 
-  const valorInput = document.getElementById("valor-massa");
-  const selectOrigem = document.getElementById("massa-origem");
-  const selectDestino = document.getElementById("massa-destino");
-  const resultado = document.getElementById("resultado-massa");
-  const formula = document.getElementById("formula-massa");
-  const info = document.getElementById("info-massa");
+  const { valorInput, selectOrigem, selectDestino, resultado, formula, info } =
+    window.obterElementosCampos?.({
+      valorInput: "valor-massa",
+      selectOrigem: "massa-origem",
+      selectDestino: "massa-destino",
+      resultado: "resultado-massa",
+      formula: "formula-massa",
+      info: "info-massa"
+    }) || {};
 
   if (!valorInput || !selectOrigem || !selectDestino || !resultado || !formula || !info) {
     return;
@@ -132,10 +134,12 @@ function converterMassa(event) {
 }
 
 function inicializarEventosConversorMassa() {
-  const form = document.getElementById("form-conversor-massa");
-  const selectOrigem = document.getElementById("massa-origem");
-  const selectDestino = document.getElementById("massa-destino");
-  const botaoInverter = document.getElementById("inverter-massas");
+  const { form, selectOrigem, selectDestino, botaoInverter } = window.obterElementosCampos?.({
+    form: "form-conversor-massa",
+    selectOrigem: "massa-origem",
+    selectDestino: "massa-destino",
+    botaoInverter: "inverter-massas"
+  }) || {};
 
   if (!form || !selectOrigem || !selectDestino || !botaoInverter) {
     return;
