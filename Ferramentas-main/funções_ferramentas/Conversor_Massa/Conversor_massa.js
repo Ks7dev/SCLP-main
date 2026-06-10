@@ -61,22 +61,6 @@ function formatarNumeroMassa(valor) {
   }).format(valor);
 }
 
-function converterMassaValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
-  const unidadeOrigem = obterUnidadeMassa(unidadeOrigemSigla);
-  const unidadeDestino = obterUnidadeMassa(unidadeDestinoSigla);
-
-  if (!unidadeOrigem || !unidadeDestino) {
-    throw new Error("Selecione unidades validas para realizar a conversao.");
-  }
-
-  const valorEmGramas = valor * unidadeOrigem.fatorEmGramas;
-
-  return valorEmGramas / unidadeDestino.fatorEmGramas;
-}
-
-window.converterMassaValor = converterMassaValor;
-window.formatarNumeroMassa = formatarNumeroMassa;
-
 function atualizarSelectMassaDestino(unidadeDestinoPreferida) {
   const selectOrigem = document.getElementById("massa-origem");
   const selectDestino = document.getElementById("massa-destino");
@@ -94,6 +78,19 @@ function atualizarSelectMassaDestino(unidadeDestinoPreferida) {
 
   selectDestino.innerHTML = criarOpcoesMassa(unidadeDestino, unidadeOrigem);
   window.garantirValorSelect?.(selectDestino, unidadeDestino);
+}
+
+function converterMassaValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
+  const unidadeOrigem = obterUnidadeMassa(unidadeOrigemSigla);
+  const unidadeDestino = obterUnidadeMassa(unidadeDestinoSigla);
+
+  if (!unidadeOrigem || !unidadeDestino) {
+    throw new Error("Selecione unidades validas para realizar a conversao.");
+  }
+
+  const valorEmGramas = valor * unidadeOrigem.fatorEmGramas;
+
+  return valorEmGramas / unidadeDestino.fatorEmGramas;
 }
 
 function converterMassa(event) {

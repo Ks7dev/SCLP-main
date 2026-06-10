@@ -54,7 +54,7 @@ async function buscarCotacaoMoeda(moedaOrigem, moedaDestino) {
     throw new Error("Desculpa o governo federal nao liberou verba para a consulta, pague o leao");
   }
 
-  return {
+  const cotacaoJson = {
     origem: moedaOrigem,
     destino: moedaDestino,
     taxa: Number(cotacao.bid),
@@ -70,6 +70,8 @@ async function buscarCotacaoMoeda(moedaOrigem, moedaDestino) {
     timestamp: cotacao.timestamp || "",
     par: cotacao.code && cotacao.codein ? `${cotacao.code}-${cotacao.codein}` : parMoedas
   };
+
+  return cotacaoJson;
 }
 
 window.buscarMoedasDisponiveis = buscarMoedasDisponiveis;

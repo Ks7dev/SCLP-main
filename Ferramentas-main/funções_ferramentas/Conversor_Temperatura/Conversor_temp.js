@@ -46,19 +46,6 @@ function formatarNumeroTemperatura(valor) {
   }).format(valor);
 }
 
-function converterTemperaturaValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
-  const unidadeOrigem = obterUnidadeTemperatura(unidadeOrigemSigla);
-  const unidadeDestino = obterUnidadeTemperatura(unidadeDestinoSigla);
-
-  if (!unidadeOrigem || !unidadeDestino) {
-    throw new Error("Selecione unidades validas para realizar a conversao.");
-  }
-
-  const valorEmKelvin = unidadeOrigem.paraKelvin(valor);
-
-  return unidadeDestino.deKelvin(valorEmKelvin);
-}
-
 function obterResumoEscalaTemperatura(unidade) {
   if (!unidade) {
     return "";
@@ -73,6 +60,19 @@ function obterResumoEscalaTemperatura(unidade) {
   }
 
   return "Zero absoluto corresponde a 0 K.";
+}
+
+function converterTemperaturaValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
+  const unidadeOrigem = obterUnidadeTemperatura(unidadeOrigemSigla);
+  const unidadeDestino = obterUnidadeTemperatura(unidadeDestinoSigla);
+
+  if (!unidadeOrigem || !unidadeDestino) {
+    throw new Error("Selecione unidades validas para realizar a conversao.");
+  }
+
+  const valorEmKelvin = unidadeOrigem.paraKelvin(valor);
+
+  return unidadeDestino.deKelvin(valorEmKelvin);
 }
 
 window.converterTemperaturaValor = converterTemperaturaValor;

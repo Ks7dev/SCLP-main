@@ -61,22 +61,6 @@ function formatarNumeroVelocidade(valor) {
   }).format(valor);
 }
 
-function converterVelocidadeValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
-  const unidadeOrigem = obterUnidadeVelocidade(unidadeOrigemSigla);
-  const unidadeDestino = obterUnidadeVelocidade(unidadeDestinoSigla);
-
-  if (!unidadeOrigem || !unidadeDestino) {
-    throw new Error("Selecione unidades validas para realizar a conversao.");
-  }
-
-  const valorEmMetrosPorSegundo = valor * unidadeOrigem.fatorEmMetrosPorSegundo;
-
-  return valorEmMetrosPorSegundo / unidadeDestino.fatorEmMetrosPorSegundo;
-}
-
-window.converterVelocidadeValor = converterVelocidadeValor;
-window.formatarNumeroVelocidade = formatarNumeroVelocidade;
-
 function atualizarSelectVelocidadeDestino(unidadeDestinoPreferida) {
   const selectOrigem = document.getElementById("velocidade-origem");
   const selectDestino = document.getElementById("velocidade-destino");
@@ -94,6 +78,19 @@ function atualizarSelectVelocidadeDestino(unidadeDestinoPreferida) {
 
   selectDestino.innerHTML = criarOpcoesVelocidade(unidadeDestino, unidadeOrigem);
   window.garantirValorSelect?.(selectDestino, unidadeDestino);
+}
+
+function converterVelocidadeValor(valor, unidadeOrigemSigla, unidadeDestinoSigla) {
+  const unidadeOrigem = obterUnidadeVelocidade(unidadeOrigemSigla);
+  const unidadeDestino = obterUnidadeVelocidade(unidadeDestinoSigla);
+
+  if (!unidadeOrigem || !unidadeDestino) {
+    throw new Error("Selecione unidades validas para realizar a conversao.");
+  }
+
+  const valorEmMetrosPorSegundo = valor * unidadeOrigem.fatorEmMetrosPorSegundo;
+
+  return valorEmMetrosPorSegundo / unidadeDestino.fatorEmMetrosPorSegundo;
 }
 
 function converterVelocidade(event) {

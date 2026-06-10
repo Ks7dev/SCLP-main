@@ -74,11 +74,6 @@ function obterResumoFaixasIMC(genero) {
   return "Faixas usadas: abaixo de 18,5, normal ate 24,9, sobrepeso ate 29,9 e obesidade acima disso.";
 }
 
-window.calcularIMC = calcularIMC;
-window.classificarIMC = classificarIMC;
-window.formatarNumeroIMC = formatarNumeroIMC;
-window.obterResumoFaixasIMC = obterResumoFaixasIMC;
-
 function atualizarResultadoIMC({ valor = "--", classificacao = "Aguardando dados", descricao, detalhe }) {
   const valorResultado = document.getElementById("resultado-imc");
   const classificacaoResultado = document.getElementById("classificacao-imc");

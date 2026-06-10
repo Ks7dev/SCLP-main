@@ -1,3 +1,4 @@
+
 const moedasFallback = [
   { sigla: "BRL", nome: "Real brasileiro" },
   { sigla: "USD", nome: "Dolar americano" }
