@@ -1,0 +1,331 @@
+<section class="
+  rounded-2xl
+  border
+  border-slate-200
+  dark:border-slate-800
+  overflow-hidden
+">
+  <header class="
+    p-6
+    border-b
+    border-slate-200
+    dark:border-slate-800
+  ">
+    <div class="space-y-4">
+      <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div>
+          <h2 id="titulo-modo-regra-tres" class="text-2xl font-bold">Regra de Tres Simples</h2>
+          <p id="descricao-modo-regra-tres" class="mt-1 text-sm text-slate-500">
+            Resolva proporcoes simples informando tres valores conhecidos para descobrir o quarto termo.
+          </p>
+        </div>
+
+        <label class="inline-flex items-center gap-3 text-sm font-medium">
+          <span>Alternar modo</span>
+          <span class="relative inline-flex items-center">
+            <input id="toggle-regra-composta" type="checkbox" class="peer sr-only">
+            <span class="h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-primary"></span>
+            <span class="absolute left-1 h-4 w-4 rounded-full bg-white transition peer-checked:translate-x-5"></span>
+          </span>
+          <span id="rotulo-toggle-regra" class="text-slate-500">Simples</span>
+        </label>
+      </div>
+
+      <div class="
+        rounded-2xl
+        bg-slate-50
+        dark:bg-slate-800/60
+        px-4
+        py-3
+      ">
+        <small class="block text-slate-500">Modelo</small>
+        <strong id="preview-regra-tres" class="text-lg font-semibold">
+          A esta para B assim como C esta para x
+        </strong>
+      </div>
+    </div>
+  </header>
+
+  <form id="form-regra-tres" class="p-6 space-y-6">
+    <div id="bloco-regra-simples" class="space-y-5">
+      <div class="grid gap-4 md:grid-cols-3">
+        <label class="block">
+          <span class="text-sm font-medium">Valor A</span>
+          <input
+            id="valor-a"
+            type="number"
+            step="any"
+            placeholder="Ex.: 2"
+            class="
+              mt-2
+              w-full
+              rounded-xl
+              border
+              border-slate-300
+              dark:border-slate-700
+              bg-transparent
+              px-4
+              py-3
+              outline-none
+              focus:ring-2
+              focus:ring-primary
+            "
+          >
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-medium">Valor B</span>
+          <input
+            id="valor-b"
+            type="number"
+            step="any"
+            placeholder="Ex.: 10"
+            class="
+              mt-2
+              w-full
+              rounded-xl
+              border
+              border-slate-300
+              dark:border-slate-700
+              bg-transparent
+              px-4
+              py-3
+              outline-none
+              focus:ring-2
+              focus:ring-primary
+            "
+          >
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-medium">Valor C</span>
+          <input
+            id="valor-c"
+            type="number"
+            step="any"
+            placeholder="Ex.: 5"
+            class="
+              mt-2
+              w-full
+              rounded-xl
+              border
+              border-slate-300
+              dark:border-slate-700
+              bg-transparent
+              px-4
+              py-3
+              outline-none
+              focus:ring-2
+              focus:ring-primary
+            "
+          >
+        </label>
+      </div>
+    </div>
+
+    <div id="bloco-regra-composta" class="hidden space-y-5">
+      <label class="block">
+        <span class="text-sm font-medium">Resultado base</span>
+        <input
+          id="valor-base-composta"
+          type="number"
+          step="any"
+          placeholder="Ex.: 100"
+          class="
+            mt-2
+            w-full
+            rounded-xl
+            border
+            border-slate-300
+            dark:border-slate-700
+            bg-transparent
+            px-4
+            py-3
+            outline-none
+            focus:ring-2
+            focus:ring-primary
+          "
+        >
+      </label>
+
+      <div class="grid gap-4 lg:grid-cols-2">
+        <fieldset class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+          <legend class="px-2 text-sm font-semibold">Fator 1</legend>
+          <div class="mt-3 space-y-4">
+            <label class="block">
+              <span class="text-sm font-medium">Situacao 1</span>
+              <input
+                id="fator-1-situacao-1"
+                type="number"
+                step="any"
+                placeholder="Ex.: 4"
+                class="
+                  mt-2
+                  w-full
+                  rounded-xl
+                  border
+                  border-slate-300
+                  dark:border-slate-700
+                  bg-transparent
+                  px-4
+                  py-3
+                "
+              >
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium">Situacao 2</span>
+              <input
+                id="fator-1-situacao-2"
+                type="number"
+                step="any"
+                placeholder="Ex.: 8"
+                class="
+                  mt-2
+                  w-full
+                  rounded-xl
+                  border
+                  border-slate-300
+                  dark:border-slate-700
+                  bg-transparent
+                  px-4
+                  py-3
+                "
+              >
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium">Relacao</span>
+              <select
+                id="fator-1-relacao"
+                class="
+                  mt-2
+                  w-full
+                  rounded-xl
+                  border
+                  border-slate-300
+                  dark:border-slate-700
+                  bg-transparent
+                  px-4
+                  py-3
+                "
+              >
+                <option value="direta">Direta</option>
+                <option value="inversa">Inversa</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+          <legend class="px-2 text-sm font-semibold">Fator 2</legend>
+          <div class="mt-3 space-y-4">
+            <label class="block">
+              <span class="text-sm font-medium">Situacao 1</span>
+              <input
+                id="fator-2-situacao-1"
+                type="number"
+                step="any"
+                placeholder="Ex.: 5"
+                class="
+                  mt-2
+                  w-full
+                  rounded-xl
+                  border
+                  border-slate-300
+                  dark:border-slate-700
+                  bg-transparent
+                  px-4
+                  py-3
+                "
+              >
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium">Situacao 2</span>
+              <input
+                id="fator-2-situacao-2"
+                type="number"
+                step="any"
+                placeholder="Ex.: 10"
+                class="
+                  mt-2
+                  w-full
+                  rounded-xl
+                  border
+                  border-slate-300
+                  dark:border-slate-700
+                  bg-transparent
+                  px-4
+                  py-3
+                "
+              >
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium">Relacao</span>
+              <select
+                id="fator-2-relacao"
+                class="
+                  mt-2
+                  w-full
+                  rounded-xl
+                  border
+                  border-slate-300
+                  dark:border-slate-700
+                  bg-transparent
+                  px-4
+                  py-3
+                "
+              >
+                <option value="direta">Direta</option>
+                <option value="inversa">Inversa</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="
+        w-full
+        rounded-xl
+        bg-primary
+        py-3
+        font-semibold
+        text-white
+        transition
+        hover:brightness-110
+      "
+    >
+      Calcular
+    </button>
+  </form>
+
+  <footer class="
+    border-t
+    border-slate-200
+    dark:border-slate-800
+    bg-slate-50
+    dark:bg-slate-800/50
+    px-6
+    py-4
+  ">
+    <div class="space-y-3">
+      <div>
+        <small class="block text-slate-500">Resultado</small>
+        <strong id="resultado-regra-tres" class="text-3xl font-bold">0</strong>
+      </div>
+
+      <p id="formula-regra-tres" class="text-sm text-slate-500">
+        Preencha os tres valores conhecidos para descobrir x.
+      </p>
+
+      <p id="info-regra-tres" class="text-xs text-slate-500">
+        Formula aplicada: x = (B x C) / A.
+      </p>
+    </div>
+  </footer>
+</section>
